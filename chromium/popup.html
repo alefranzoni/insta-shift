@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InstaShift</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <img class="brand-icon" src="icons/icon128.png" alt="">
+      <div><h1>InstaShift</h1><p>Instagram theme schedule</p></div>
+    </header>
+
+    <section class="schedule-card" aria-label="Schedule settings">
+      <div class="section-heading">
+        <div><h2>Your daily schedule</h2><p>Choose when Instagram switches themes</p></div>
+      </div>
+
+      <label class="time-row" for="darkStart">
+        <span class="theme-label"><span class="theme-dot dark-dot"></span><span><strong>Dark mode</strong><small>Starts at</small></span></span>
+        <input id="darkStart" type="time" value="19:00">
+      </label>
+      <div class="row-divider"></div>
+      <label class="time-row" for="lightStart">
+        <span class="theme-label"><span class="theme-dot light-dot"></span><span><strong>Light mode</strong><small>Starts at</small></span></span>
+        <input id="lightStart" type="time" value="08:00">
+      </label>
+    </section>
+
+    <section class="enable-card">
+      <div class="enable-copy"><strong>Enable scheduled switching</strong><small>Keep Instagram in sync with your day</small></div>
+      <label class="switch" aria-label="Enable scheduled switching"><input id="enabled" type="checkbox"><span class="slider"></span></label>
+    </section>
+
+    <button id="save" type="button"><span>Save settings</span><span aria-hidden="true">↗</span></button>
+    <div id="snackbar" role="status" aria-live="polite" aria-hidden="true"></div>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
