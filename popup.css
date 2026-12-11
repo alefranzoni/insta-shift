@@ -22,6 +22,15 @@ h2 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -.1px; }
 input[type="time"] { width: 112px; padding: 8px 9px; border: 1px solid #e6e8ef; border-radius: 9px; background: #fafbfe; color: #252a39; font: 600 13px system-ui, sans-serif; font-variant-numeric: tabular-nums; outline: none; }
 input[type="time"]:focus { border-color: #9b85f7; box-shadow: 0 0 0 3px #8b6cf21a; }
 .row-divider { height: 1px; margin-left: 20px; background: #f0f1f5; }
+.method-card { padding: 12px 14px 13px; margin-top: 12px; border: 1px solid #e9ebf2; border-radius: 14px; background: #fff; box-shadow: 0 3px 12px #212a3a08; }
+.method-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+.method-header h2 { font-size: 12px; line-height: 1.2; }
+.method-recommended { padding: 4px 7px; border: 1px solid #e9e3ff; border-radius: 999px; background: #f7f4ff; color: #6b53d8; font-size: 9px; line-height: 1; font-weight: 650; white-space: nowrap; }
+.method-options { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid #e9ebf2; border-radius: 11px; background: #f7f8fc; }
+.method-option { position: relative; display: flex; min-height: 34px; align-items: center; justify-content: center; border-radius: 8px; color: #737b8d; cursor: pointer; font-size: 12px; font-weight: 600; transition: background .16s ease, color .16s ease, box-shadow .16s ease; }
+.method-option input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.method-option:has(input:checked) { background: #fff; color: #5f45d8; box-shadow: 0 1px 4px #212a3a18; }
+.method-option:has(input:focus-visible) { outline: 3px solid #7659ed44; outline-offset: 2px; }
 .enable-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 15px; margin-top: 12px; }
 .enable-copy strong, .enable-copy small { display: block; }
 .enable-copy strong { font-size: 12px; font-weight: 650; }

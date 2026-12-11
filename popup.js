@@ -1,5 +1,5 @@
 const fields = ['enabled', 'darkStart', 'lightStart'];
-const defaults = { enabled: false, darkStart: '19:00', lightStart: '08:00' };
+const defaults = { enabled: false, darkStart: '19:00', lightStart: '08:00', method: 'preference' };
 let snackbarTimer;
 
 function showSnackbar(message, isError = false) {
@@ -16,11 +16,14 @@ function showSnackbar(message, isError = false) {
 }
 
 chrome.storage.local.get(defaults, (settings) => {
+  if (settings.method !== 'url') settings.method = 'preference';
   for (const field of fields) document.getElementById(field)[field === 'enabled' ? 'checked' : 'value'] = settings[field];
+  document.querySelector(`input[name="method"][value="${settings.method}"]`).checked = true;
 });
 
 document.getElementById('save').addEventListener('click', async () => {
   const settings = Object.fromEntries(fields.map((field) => [field, document.getElementById(field)[field === 'enabled' ? 'checked' : 'value']]));
+  settings.method = document.querySelector('input[name="method"]:checked').value;
   if (!settings.darkStart || !settings.lightStart || settings.darkStart === settings.lightStart) {
     showSnackbar('Choose two different times for your schedule.', true);
     return;
