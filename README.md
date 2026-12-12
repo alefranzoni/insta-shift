@@ -6,7 +6,7 @@
 
 Automatically switch Instagram between dark and light themes on a daily schedule. Choose when each theme starts, enable scheduled switching, and InstaShift keeps Instagram in sync with your day.
 
-![InstaShift Chrome extension](assets/insta-shift.jpg)
+![InstaShift Chrome extension](assets/insta-shift.jpeg)
 
 ## Installation
 
